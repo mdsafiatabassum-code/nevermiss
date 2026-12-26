@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --color-asphalt: #171B1A;
+  --color-graphite-deep: #202522;
+  --color-graphite: #252B28;
+  --color-graphite-border: #313935;
+  --color-amber-traffic: #FFB547;
+  --color-lime-safety: #C6F36B;
+  --color-red-signal: #F06464;
+  --color-road-white: #F4F3ED;
+  --color-muted-grey: #929A94;
+
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  background-color: #171B1A;
+  color: #F4F3ED;
+}
+
+html,
+body {
+  background-color: #171B1A;
+  color: #F4F3ED;
+  font-family: "DM Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: "Archivo", system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural road-line motif for canvas headers and welcome surface */
+.road-marking-pattern {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(244, 243, 237, 0.08) 0px,
+    rgba(244, 243, 237, 0.08) 28px,
+    transparent 28px,
+    transparent 56px
+  );
+  background-size: 56px 2px;
+  background-repeat: repeat-x;
+}
+
+.asphalt-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(244, 243, 237, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 243, 237, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #171B1A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #313935;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #424C47;
+}
+
+/* Leaflet dark command-centre overrides (safe against Tailwind v4 img preflight) */
+.leaflet-container {
+  background: #171B1A;
+  font-family: "DM Sans", system-ui, sans-serif;
+  z-index: 1;
+  isolation: isolate;
+}
+
+.leaflet-container img,
+.leaflet-container img.leaflet-tile,
+.leaflet-container img.leaflet-marker-icon {
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.leaflet-pane.osm-dark-tiles {
+  filter: invert(100%) hue-rotate(180deg) brightness(86%) contrast(94%) saturate(55%);
+}
+
+.leaflet-popup-content-wrapper {
+  background: #202522;
+  color: #F4F3ED;
+  border: 1px solid #313935;
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+}
+
+.leaflet-popup-close-button {
+  color: #929A94 !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: #F4F3ED !important;
+}
+
+.leaflet-popup-tip {
+  background: #202522;
+  border: 1px solid #313935;
+}
+
+.leaflet-control-zoom a {
+  background: #202522 !important;
+  color: #F4F3ED !important;
+  border-color: #313935 !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: #252B28 !important;
+  color: #FFB547 !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(23, 27, 26, 0.88) !important;
+  color: #929A94 !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #FFB547 !important;
+}

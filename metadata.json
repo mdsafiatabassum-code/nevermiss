@@ -1,0 +1,6 @@
+{
+  "name": "NEARMISS AI",
+  "description": "Road safety intelligence platform for identifying potentially dangerous pedestrian, two-wheeler, and vehicle interactions before accidents occur.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
